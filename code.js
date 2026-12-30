@@ -1,52 +1,126 @@
-let shotsFiredCount = 0;
-let shotsMadeCount = 0;
-let hiveTipsCount = 0;
+let autoShotsFiredCount = 0;
+let autoShotsMadeCount = 0;
+let autoHiveTipsCount = 0;
+let teleopShotsFiredCount = 0;
+let teleopShotsMadeCount = 0;
+let teleopHiveTipsCount = 0;
 let defense = 50;
+let autoPark = false;
+let teleopPark = false;
+let blue = false;
 
-const countDisplay = document.getElementById("count");
-const decrementOneButton = document.getElementById("decrement-one");
-const incrementOneButton = document.getElementById("increment-one");
-const incrementFourButton = document.getElementById("increment-four");
+const autoShotsFiredDisplay = document.getElementById("auto-shots-fired-count");
+const autoFiredDecrementOneButton = document.getElementById("auto-fired-decrement-one");
+const autoFiredIncrementOneButton = document.getElementById("auto-fired-increment-one");
+const autoFiredIncrementFourButton = document.getElementById("auto-fired-increment-four");
 
-const shotsMadeDisplay = document.getElementById("shots-made-count");
-const madeDecrementOneButton = document.getElementById("made-decrement-one");
-const madeIncrementOneButton = document.getElementById("made-increment-one");
-const madeIncrementFourButton = document.getElementById("made-increment-four");
+const autoShotsMadeDisplay = document.getElementById("auto-shots-made-count");
+const autoMadeDecrementOneButton = document.getElementById("auto-made-decrement-one");
+const autoMadeIncrementOneButton = document.getElementById("auto-made-increment-one");
+const autoMadeIncrementFourButton = document.getElementById("auto-made-increment-four");
 
-const hiveTipsDisplay = document.getElementById("hive-tips-count");
-const tipsDecrementOneButton = document.getElementById("tips-decrement-one");
-const tipsIncrementOneButton = document.getElementById("tips-increment-one");
+const autoHiveTipsDisplay = document.getElementById("auto-hive-tips-count");
+const autoTipsDecrementOneButton = document.getElementById("auto-tips-decrement-one");
+const autoTipsIncrementOneButton = document.getElementById("auto-tips-increment-one");
+
+const teleopShotsFiredDisplay = document.getElementById("teleop-shots-fired-count");
+const teleopFiredDecrementOneButton = document.getElementById("teleop-fired-decrement-one");
+const teleopFiredIncrementOneButton = document.getElementById("teleop-fired-increment-one");
+const teleopFiredIncrementFourButton = document.getElementById("teleop-fired-increment-four");
+
+const teleopShotsMadeDisplay = document.getElementById("teleop-shots-made-count");
+const teleopMadeDecrementOneButton = document.getElementById("teleop-made-decrement-one");
+const teleopMadeIncrementOneButton = document.getElementById("teleop-made-increment-one");
+const teleopMadeIncrementFourButton = document.getElementById("teleop-made-increment-four");
+
+const teleopHiveTipsDisplay = document.getElementById("teleop-hive-tips-count");
+const teleopTipsDecrementOneButton = document.getElementById("teleop-tips-decrement-one");
+const teleopTipsIncrementOneButton = document.getElementById("teleop-tips-increment-one");
 
 const defenseSlider = document.getElementById("defense-slider");
 const defenseValue = document.getElementById("defense-value");
+const autoParkCheckbox = document.getElementById("auto-park-checkbox");
+const teleopParkCheckbox = document.getElementById("teleop-park-checkbox");
+const redAllianceCheckbox = document.getElementById("alliance-red");
+const blueAllianceCheckbox = document.getElementById("alliance-blue");
 
-function changeShotsFiredCount(amount) {
-    shotsFiredCount += amount;
-    countDisplay.textContent = shotsFiredCount;
+function changeAutoShotsFiredCount(amount) {
+    autoShotsFiredCount += amount;
+    autoShotsFiredDisplay.textContent = autoShotsFiredCount;
 }
 
-function changeShotsMadeCount(amount) {
-    shotsMadeCount += amount;
-    shotsMadeDisplay.textContent = shotsMadeCount;
+function changeAutoShotsMadeCount(amount) {
+    autoShotsMadeCount += amount;
+    autoShotsMadeDisplay.textContent = autoShotsMadeCount;
 }
 
-function changeHiveTipsCount(amount) {
-    hiveTipsCount += amount;
-    hiveTipsDisplay.textContent = hiveTipsCount;
+function changeAutoHiveTipsCount(amount) {
+    autoHiveTipsCount += amount;
+    autoHiveTipsDisplay.textContent = autoHiveTipsCount;
 }
 
-decrementOneButton.addEventListener("click", () => changeShotsFiredCount(-1));
-incrementOneButton.addEventListener("click", () => changeShotsFiredCount(1));
-incrementFourButton.addEventListener("click", () => changeShotsFiredCount(4));
+function changeTeleopShotsFiredCount(amount) {
+    teleopShotsFiredCount += amount;
+    teleopShotsFiredDisplay.textContent = teleopShotsFiredCount;
+}
 
-madeDecrementOneButton.addEventListener("click", () => changeShotsMadeCount(-1));
-madeIncrementOneButton.addEventListener("click", () => changeShotsMadeCount(1));
-madeIncrementFourButton.addEventListener("click", () => changeShotsMadeCount(4));
+function changeTeleopShotsMadeCount(amount) {
+    teleopShotsMadeCount += amount;
+    teleopShotsMadeDisplay.textContent = teleopShotsMadeCount;
+}
 
-tipsDecrementOneButton.addEventListener("click", () => changeHiveTipsCount(-1));
-tipsIncrementOneButton.addEventListener("click", () => changeHiveTipsCount(1));
+function changeTeleopHiveTipsCount(amount) {
+    teleopHiveTipsCount += amount;
+    teleopHiveTipsDisplay.textContent = teleopHiveTipsCount;
+}
+
+autoFiredDecrementOneButton.addEventListener("click", () => changeAutoShotsFiredCount(-1));
+autoFiredIncrementOneButton.addEventListener("click", () => changeAutoShotsFiredCount(1));
+autoFiredIncrementFourButton.addEventListener("click", () => changeAutoShotsFiredCount(4));
+
+autoMadeDecrementOneButton.addEventListener("click", () => changeAutoShotsMadeCount(-1));
+autoMadeIncrementOneButton.addEventListener("click", () => changeAutoShotsMadeCount(1));
+autoMadeIncrementFourButton.addEventListener("click", () => changeAutoShotsMadeCount(4));
+
+autoTipsDecrementOneButton.addEventListener("click", () => changeAutoHiveTipsCount(-1));
+autoTipsIncrementOneButton.addEventListener("click", () => changeAutoHiveTipsCount(1));
+
+teleopFiredDecrementOneButton.addEventListener("click", () => changeTeleopShotsFiredCount(-1));
+teleopFiredIncrementOneButton.addEventListener("click", () => changeTeleopShotsFiredCount(1));
+teleopFiredIncrementFourButton.addEventListener("click", () => changeTeleopShotsFiredCount(4));
+
+teleopMadeDecrementOneButton.addEventListener("click", () => changeTeleopShotsMadeCount(-1));
+teleopMadeIncrementOneButton.addEventListener("click", () => changeTeleopShotsMadeCount(1));
+teleopMadeIncrementFourButton.addEventListener("click", () => changeTeleopShotsMadeCount(4));
+
+teleopTipsDecrementOneButton.addEventListener("click", () => changeTeleopHiveTipsCount(-1));
+teleopTipsIncrementOneButton.addEventListener("click", () => changeTeleopHiveTipsCount(1));
 
 defenseSlider.addEventListener("input", () => {
     defense = Number(defenseSlider.value);
     defenseValue.textContent = `${defense}%`;
+});
+
+autoParkCheckbox.addEventListener("change", () => {
+    autoPark = autoParkCheckbox.checked;
+});
+
+teleopParkCheckbox.addEventListener("change", () => {
+    teleopPark = teleopParkCheckbox.checked;
+});
+
+redAllianceCheckbox.addEventListener("change", () => {
+    if (redAllianceCheckbox.checked) {
+        blueAllianceCheckbox.checked = false;
+        blue = false;
+    }
+});
+
+blueAllianceCheckbox.addEventListener("change", () => {
+    if (blueAllianceCheckbox.checked) {
+        redAllianceCheckbox.checked = false;
+        blue = true;
+    } else {
+        blue = false;
+    }
 });
