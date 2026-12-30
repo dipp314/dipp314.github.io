@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" sizes="32x32" href="./images/Spring_Konstant_Icon.png">
+    <title>scouter</title>
+</head>
+
+<body>
+    <header>
+        <h1>SCOUTER</h1>
+    </header>
+    <main>
+        <div>
+            <label for="match-number">Match Number</label>
+            <input type="number" id="match-number" name="match-number">
+
+            <br>
+
+            <label for="team-number">Team Number</label>
+            <input type="number" id="team-number" name="team-number">
+
+            <br>
+
+            <label for="alliance-color">Alliance color</label>
+            <input type="text" id="alliance-color" name="alliance-color">
+        </div>
+        <div>
+            <p>Shots Fired</p>
+            <button type="button" id="decrement-one">-1</button>
+            <span id="count">0</span>
+            <button type="button" id="increment-one">+1</button>
+            <button type="button" id="increment-four">+4</button>
+        </div>
+        <div>
+            <p>Shots Made</p>
+            <button type="button" id="made-decrement-one">-1</button>
+            <span id="shots-made-count">0</span>
+            <button type="button" id="made-increment-one">+1</button>
+            <button type="button" id="made-increment-four">+4</button>
+        </div>
+        <div>
+            <p>Hive Tips Caused</p>
+            <button type="button" id="tips-decrement-one">-1</button>
+            <span id="hive-tips-count">0</span>
+            <button type="button" id="tips-increment-one">+1</button>
+        </div>
+        <div>
+            <p>Defense</p>
+            <input type="range" id="defense-slider" name="defense" min="1" max="100" value="50">
+            <span id="defense-value">50%</span>
+        </div>
+    </main>
+    <script src="../code.js"></script>
+</body>
+
+</html>
